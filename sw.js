@@ -1,5 +1,5 @@
 // Offline cache. Only ever deletes its own old versions, since other apps share this address.
-const CACHE = 'yoga-df80accf86';
+const CACHE = 'yoga-5d6ca0c2d9';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'fonts/mukta-devanagari-400-normal.woff2', 'fonts/mukta-devanagari-600-normal.woff2', 'fonts/mukta-devanagari-700-normal.woff2', 'fonts/mukta-latin-400-normal.woff2', 'fonts/mukta-latin-600-normal.woff2', 'fonts/mukta-latin-700-normal.woff2', 'fonts/mukta-latin-ext-400-normal.woff2', 'fonts/mukta-latin-ext-600-normal.woff2', 'fonts/mukta-latin-ext-700-normal.woff2', 'fonts/tiro-devanagari-sanskrit-devanagari-400-normal.woff2', 'fonts/tiro-devanagari-sanskrit-latin-400-normal.woff2', 'fonts/tiro-devanagari-sanskrit-latin-ext-400-normal.woff2'];
 const fill = async () => { const c = await caches.open(CACHE); for (const f of FILES) if (!await c.match(f)) await c.add(f); };
 self.addEventListener('install', e => e.waitUntil(fill().then(() => self.skipWaiting())));
